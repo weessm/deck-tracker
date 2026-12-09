@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1e24">
+  <title>DeckTracker</title>
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DeckTracker">
+      <img class="brand-logo brand-logo-dark" src="assets/logotipo.svg" width="231" height="60" alt="DeckTracker">
+      <img class="brand-logo brand-logo-light" src="assets/logotipo-light.svg" width="231" height="60" alt="" aria-hidden="true">
+    </a>
+    <div class="header-actions">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" class="header-select" aria-label="Language">
+        <option value="pt-BR">PT</option><option value="en-US">EN</option>
+      </select>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Alternar tema" title="Alternar tema">☾</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="welcomeView" class="welcome-view">
+      <div class="hero">
+        <span class="eyebrow" data-i18n="eyebrow">SEU LABORATÓRIO DE DECKS</span>
+        <h1 data-i18n="welcomeTitle">Cada partida conta.<br><span>Acompanhe sua evolução.</span></h1>
+        <p data-i18n="welcomeCopy">Registre resultados, descubra seus melhores matchups e transforme sessões de jogo em decisões melhores.</p>
+      </div>
+      <form id="startForm" class="start-card">
+        <label for="deckName" data-i18n="deckName">Nome do Deck</label>
+        <input id="deckName" name="deckName" maxlength="80" required autocomplete="off" placeholder="Ex.: Blue-Eyes / Charizard ex">
+        <button class="button primary full" type="submit" data-i18n="startTest">Iniciar Teste de Deck <span aria-hidden="true">→</span></button>
+        <p class="privacy-note" data-i18n="localNote">Seus dados ficam salvos somente neste navegador.</p>
+      </form>
+    </section>
+
+    <section id="activeView" class="hidden">
+      <div class="active-header">
+        <div class="deck-heading"><span class="eyebrow" data-i18n="activeTest">TESTE EM ANDAMENTO</span><h1 id="activeDeckName"></h1><p id="sessionMeta" class="muted"></p></div>
+        <button id="finishButton" class="button danger" type="button" data-i18n="finishTest">Finalizar Teste do Deck</button>
+      </div>
+      <div class="action-row">
+        <button id="addBattleButton" class="button primary add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addBattle">Adicionar Batalha</span></button>
+        <span class="muted shortcut-hint" data-i18n="quickHint">Registre um resultado em poucos segundos.</span>
+      </div>
+      <div id="activeStats"></div>
+    </section>
+
+    <section id="summaryView" class="hidden">
+      <div class="summary-heading">
+        <div><span class="eyebrow" data-i18n="deckSummary">RESUMO DO DECK</span><h1 id="summaryDeckName"></h1><p id="summaryMeta" class="muted"></p></div>
+        <div class="summary-actions">
+          <button id="exportStatsButton" class="button secondary" type="button" data-i18n="exportStats">Exportar estatísticas</button>
+          <button id="newDeckButton" class="button primary" type="button" data-i18n="newDeck">Testar Novo Deck</button>
+        </div>
+      </div>
+      <section class="card image-card">
+        <div class="image-card-copy"><h2 data-i18n="deckImage">Imagem do Deck (opcional)</h2><p class="muted" data-i18n="imageHelp">Adicione uma imagem para identificar este deck no histórico.</p>
+          <div class="inline-actions">
+            <label for="deckImageInput" id="imageActionLabel" class="button secondary" data-i18n="addImage">Adicionar imagem</label>
+            <button id="removeImageButton" class="button text-button hidden" type="button" data-i18n="removeImage">Remover imagem</button>
+          </div>
+          <input id="deckImageInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+          <p id="imageError" class="error-text" role="alert"></p>
+        </div>
+        <img id="summaryImage" class="summary-image hidden" alt="">
+      </section>
+      <div id="summaryStats"></div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="archive">ARQUIVO</span><h2 data-i18n="history">Histórico</h2></div><span id="historyCount" class="count-pill">0</span></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+    <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span></footer>
+  </main>
+
+  <dialog id="battleDialog" class="modal">
+    <form id="battleForm" method="dialog">
+      <div class="modal-heading"><div><span class="eyebrow" data-i18n="newMatch">NOVA PARTIDA</span><h2 data-i18n="recordBattle">Registrar batalha</h2></div><button class="icon-button close-dialog" type="button" data-close="battleDialog" aria-label="Fechar">×</button></div>
+      <label for="opponentInput" data-i18n="opponentDeck">Deck oponente</label>
+      <div class="combo-wrap"><input id="opponentInput" maxlength="80" required autocomplete="off" placeholder="Ex.: Lost Zone" role="combobox" aria-expanded="false" aria-controls="opponentOptions" aria-autocomplete="list"><button id="opponentToggle" class="combo-toggle" type="button" tabindex="-1">▾</button><div id="opponentOptions" class="combo-options hidden" role="listbox"></div></div>
+      <fieldset class="result-field"><legend data-i18n="result">Resultado</legend><div class="result-options">
+        <button type="button" class="result-choice win" data-result="win" aria-pressed="false" data-i18n="victory">Vitória</button>
+        <button type="button" class="result-choice draw" data-result="draw" aria-pressed="false" data-i18n="draw">Empate</button>
+        <button type="button" class="result-choice loss" data-result="loss" aria-pressed="false" data-i18n="defeat">Derrota</button>
+      </div></fieldset>
+      <p id="battleError" class="error-text" role="alert"></p>
+      <div class="modal-actions"><button class="button secondary" type="button" data-close="battleDialog" data-i18n="cancel">Cancelar</button><button class="button primary" id="confirmBattle" type="submit" data-i18n="confirmBattle">Confirmar Batalha</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal compact-modal">
+    <form method="dialog"><div class="modal-heading"><h2 id="confirmTitle"></h2><button class="icon-button close-dialog" type="button" data-close="confirmDialog" aria-label="Fechar">×</button></div><p id="confirmMessage" class="muted"></p><div class="modal-actions"><button class="button secondary" value="cancel" data-i18n="cancel">Cancelar</button><button id="confirmAccept" class="button danger" value="confirm"></button></div></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
