@@ -24,12 +24,14 @@
     </a>
     <div class="header-actions">
       <label class="sr-only" for="language">Language</label>
+      <button id="dataButton" class="icon-button data-button" type="button" data-i18n-label="dataTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></button>
       <select id="language" class="header-select" aria-label="Language">
         <option value="pt-BR">PT</option><option value="en-US">EN</option>
       </select>
       <button id="themeToggle" class="icon-button" type="button" aria-label="Alternar tema" title="Alternar tema">☾</button>
     </div>
   </header>
+  <div id="storageBanner" class="storage-banner hidden" role="alert"><span id="storageBannerText"></span><div class="banner-actions"><button id="bannerBackup" class="button secondary" type="button" data-i18n="openBackup">Abrir backup</button><button id="bannerClose" class="icon-button" type="button" data-i18n-label="closeLabel">×</button></div></div>
 
   <main class="shell">
     <section id="welcomeView" class="welcome-view">
@@ -123,6 +125,28 @@
   <dialog id="confirmDialog" class="modal compact-modal">
     <form method="dialog"><div class="modal-heading"><h2 id="confirmTitle"></h2><button class="icon-button close-dialog" type="button" data-close="confirmDialog" aria-label="Fechar">×</button></div><p id="confirmMessage" class="muted"></p><div class="modal-actions"><button class="button secondary" value="cancel" data-i18n="cancel">Cancelar</button><button id="confirmAccept" class="button danger" value="confirm"></button></div></form>
   </dialog>
+  <dialog id="dataDialog" class="modal">
+    <div class="modal-heading"><div><span class="eyebrow" data-i18n="yourData">SEUS DADOS</span><h2 data-i18n="dataTitle">Backup e armazenamento</h2></div><button class="icon-button close-dialog" type="button" data-close="dataDialog" aria-label="Fechar">×</button></div>
+    <p class="muted" data-i18n="dataIntro">Seus dados ficam salvos apenas neste navegador. Exporte um backup para não perdê-los ao limpar o navegador ou trocar de aparelho.</p>
+    <div id="storageMeter" class="storage-meter" data-level="0">
+      <div class="storage-head"><span data-i18n="storageUsed">Espaço usado</span><strong id="storageText"></strong></div>
+      <div class="meter"><span id="storageBar"></span></div>
+      <p id="storageDetail" class="muted"></p>
+    </div>
+    <p id="lastBackup" class="muted"></p>
+    <div class="data-actions"><button id="exportBackupButton" class="button primary" type="button" data-i18n="exportBackup">Exportar backup</button><button id="importBackupButton" class="button secondary" type="button" data-i18n="importBackup">Importar backup</button></div>
+    <input id="importBackupInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+    <p id="dataStatus" class="ok-text" role="status"></p>
+    <p id="dataError" class="error-text" role="alert"></p>
+  </dialog>
+
+  <dialog id="importDialog" class="modal compact-modal">
+    <div class="modal-heading"><h2 data-i18n="importTitle">Importar backup</h2><button class="icon-button close-dialog" type="button" data-close="importDialog" aria-label="Fechar">×</button></div>
+    <p id="importSummary"></p>
+    <p class="muted" data-i18n="importHelp">Mesclar adiciona os decks do arquivo aos seus; decks que você já tem são ignorados. Substituir troca todos os dados deste navegador pelos do arquivo. Você poderá desfazer por alguns segundos.</p>
+    <div class="modal-actions import-actions"><button class="button secondary" type="button" data-close="importDialog" data-i18n="cancel">Cancelar</button><button id="importMerge" class="button primary" type="button" data-i18n="importMerge">Mesclar</button><button id="importReplace" class="button danger" type="button" data-i18n="importReplace">Substituir tudo</button></div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
