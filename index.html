@@ -99,13 +99,18 @@
 
   <dialog id="battleDialog" class="modal">
     <form id="battleForm" method="dialog">
-      <div class="modal-heading"><div><span class="eyebrow" data-i18n="newMatch">NOVA PARTIDA</span><h2 data-i18n="recordBattle">Registrar batalha</h2></div><button class="icon-button close-dialog" type="button" data-close="battleDialog" aria-label="Fechar">×</button></div>
+      <div class="modal-heading"><div><span id="battleEyebrow" class="eyebrow" data-i18n="newMatch">NOVA PARTIDA</span><h2 id="battleTitle" data-i18n="recordBattle">Registrar batalha</h2></div><button class="icon-button close-dialog" type="button" data-close="battleDialog" aria-label="Fechar">×</button></div>
       <label for="opponentInput" data-i18n="opponentDeck">Deck oponente</label>
       <div class="combo-wrap"><input id="opponentInput" maxlength="80" required autocomplete="off" placeholder="Ex.: Lost Zone" role="combobox" aria-expanded="false" aria-controls="opponentOptions" aria-autocomplete="list"><button id="opponentToggle" class="combo-toggle" type="button" tabindex="-1">▾</button><div id="opponentOptions" class="combo-options hidden" role="listbox"></div></div>
+      <button id="manageOpponentsLink" class="link-button" type="button" data-i18n="manageOpp">Gerenciar decks oponentes</button>
       <fieldset class="result-field"><legend data-i18n="result">Resultado</legend><div class="result-options">
         <button type="button" class="result-choice win" data-result="win" aria-pressed="false" data-i18n="victory">Vitória</button>
         <button type="button" class="result-choice draw" data-result="draw" aria-pressed="false" data-i18n="draw">Empate</button>
         <button type="button" class="result-choice loss" data-result="loss" aria-pressed="false" data-i18n="defeat">Derrota</button>
+      </div></fieldset>
+      <fieldset class="result-field turn-field"><legend><span data-i18n="whoStarted">Quem começou?</span> <span class="muted" data-i18n="optional">(opcional)</span></legend><div class="turn-options">
+        <button type="button" class="turn-choice" data-turn="first" aria-pressed="false" data-i18n="turnFirst">Eu comecei</button>
+        <button type="button" class="turn-choice" data-turn="second" aria-pressed="false" data-i18n="turnSecond">Oponente começou</button>
       </div></fieldset>
       <p id="battleError" class="error-text" role="alert"></p>
       <div class="modal-actions"><button class="button secondary" type="button" data-close="battleDialog" data-i18n="cancel">Cancelar</button><button class="button primary" id="confirmBattle" type="submit" data-i18n="confirmBattle">Confirmar Batalha</button></div>
@@ -135,9 +140,18 @@
     </div>
     <p id="lastBackup" class="muted"></p>
     <div class="data-actions"><button id="exportBackupButton" class="button primary" type="button" data-i18n="exportBackup">Exportar backup</button><button id="importBackupButton" class="button secondary" type="button" data-i18n="importBackup">Importar backup</button></div>
+    <div class="data-section"><h3 data-i18n="oppTitle">Decks oponentes</h3><p class="muted" data-i18n="oppDataHint">Corrija nomes digitados errado ou junte decks repetidos.</p><button id="manageOppFromData" class="button secondary" type="button" data-i18n="manageOpp">Gerenciar decks oponentes</button></div>
     <input id="importBackupInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
     <p id="dataStatus" class="ok-text" role="status"></p>
     <p id="dataError" class="error-text" role="alert"></p>
+  </dialog>
+
+  <dialog id="opponentsDialog" class="modal">
+    <div class="modal-heading"><div><span class="eyebrow" data-i18n="yourData">SEUS DADOS</span><h2 data-i18n="oppTitle">Decks oponentes</h2></div><button class="icon-button close-dialog" type="button" data-close="opponentsDialog" aria-label="Fechar">×</button></div>
+    <p class="muted" data-i18n="oppIntro">Corrija nomes digitados errado ou junte decks repetidos.</p>
+    <div id="oppStatus" class="opp-status" role="status"></div>
+    <div id="opponentsList" class="opp-list"></div>
+    <div class="modal-actions"><button class="button secondary" type="button" data-close="opponentsDialog" data-i18n="closeLabel">Fechar</button></div>
   </dialog>
 
   <dialog id="importDialog" class="modal compact-modal">
