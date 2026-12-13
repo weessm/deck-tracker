@@ -54,10 +54,24 @@
         <div class="deck-heading"><span class="eyebrow" data-i18n="activeTest">TESTE EM ANDAMENTO</span><div class="title-row"><h1 id="activeDeckName"></h1><span id="activeVersion" class="version-tag version-lg hidden"></span><button id="renameActiveButton" class="icon-button rename-button" type="button" data-i18n-label="renameDeck"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><p id="sessionMeta" class="muted"></p></div>
         <button id="finishButton" class="button danger" type="button" data-i18n="finishTest">Finalizar Teste do Deck</button>
       </div>
-      <div class="action-row">
-        <button id="addBattleButton" class="button primary add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addBattle">Adicionar Batalha</span></button>
-        <span class="muted shortcut-hint" data-i18n="quickHint">Registre um resultado em poucos segundos.</span>
-      </div>
+      <section id="quickPanel" class="card quick-panel" aria-labelledby="quickTitle">
+        <div class="quick-head"><h2 id="quickTitle" data-i18n="recordBattle">Registrar batalha</h2><span class="muted" data-i18n="quickHint2">Escolha o oponente e toque no resultado para registrar.</span></div>
+        <label for="quickOpponent" data-i18n="opponentDeck">Deck oponente</label>
+        <div class="combo-wrap"><input id="quickOpponent" maxlength="80" autocomplete="off" placeholder="Ex.: Lost Zone" role="combobox" aria-expanded="false" aria-controls="quickOptions" aria-autocomplete="list"><button id="quickToggle" class="combo-toggle" type="button" tabindex="-1">▾</button><div id="quickOptions" class="combo-options hidden" role="listbox"></div></div>
+        <div id="recentOpponents" class="recent-opponents"></div>
+        <div class="quick-extras"><span class="muted" data-i18n="optionalLabel">Opcional:</span>
+          <button type="button" class="quick-toggle" data-quick-turn="first" aria-pressed="false" data-i18n="turnFirst">Eu comecei</button>
+          <button type="button" class="quick-toggle" data-quick-turn="second" aria-pressed="false" data-i18n="turnSecond">Oponente começou</button>
+          <button type="button" id="quickHand" class="quick-toggle bad" aria-pressed="false" data-i18n="badHandLabel">Mão inicial ruim (brick)</button>
+          <button id="manageOpponentsLink2" class="link-button" type="button" data-i18n="manageOpp">Gerenciar decks oponentes</button>
+        </div>
+        <p id="quickError" class="error-text" role="alert"></p>
+        <div class="quick-results">
+          <button type="button" class="quick-result win" data-quick-result="win" data-i18n="victory">Vitória</button>
+          <button type="button" class="quick-result draw" data-quick-result="draw" data-i18n="draw">Empate</button>
+          <button type="button" class="quick-result loss" data-quick-result="loss" data-i18n="defeat">Derrota</button>
+        </div>
+      </section>
       <div id="activeCards"></div>
       <div id="activeVersions"></div>
       <div id="activeStats"></div>
@@ -90,14 +104,19 @@
       <div id="summaryStats"></div>
     </section>
 
-    <section id="tierSection" class="tier-section hidden">
-      <div class="section-heading"><div><span class="eyebrow" data-i18n="ranking">RANKING</span><h2 data-i18n="tierList">Tier List</h2></div><span id="tierCount" class="count-pill">0</span></div>
-      <p class="muted tier-note" data-i18n="tierNote">Decks com 10+ partidas, ordenados pela taxa de vitórias. Cada versão de um deck é avaliada separadamente.</p>
-      <div id="tierList" class="tier-list"></div>
-    </section>
-
     <section class="history-section">
       <div class="section-heading"><div><span class="eyebrow" data-i18n="archive">ARQUIVO</span><h2 data-i18n="history">Histórico</h2></div><span id="historyCount" class="count-pill">0</span></div>
+      <div id="historyTools" class="history-tools hidden">
+        <input id="historySearch" type="search" maxlength="80" autocomplete="off" placeholder="Buscar por nome ou versão" data-i18n-placeholder="searchDecks" data-i18n-label="searchLabel">
+        <select id="historySort" class="header-select" data-i18n-label="sortLabel">
+          <option value="recent" data-i18n="sortRecent">Mais recentes</option><option value="oldest" data-i18n="sortOldest">Mais antigos</option>
+          <option value="rate" data-i18n="sortRate">Maior taxa de vitórias</option><option value="rateAsc" data-i18n="sortRateAsc">Menor taxa de vitórias</option>
+          <option value="matches" data-i18n="sortMatches">Mais partidas</option><option value="name" data-i18n="sortName">Nome (A–Z)</option>
+        </select>
+        <select id="historyMin" class="header-select" data-i18n-label="minLabel">
+          <option value="0" data-i18n="minAll">Todas as partidas</option><option value="10" data-i18n="min10">10+ partidas</option><option value="20" data-i18n="min20">20+ partidas</option><option value="30" data-i18n="min30">30+ partidas</option>
+        </select>
+      </div>
       <div id="historyList" class="history-list"></div>
     </section>
     <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span></footer>
@@ -151,6 +170,7 @@
     <p id="lastBackup" class="muted"></p>
     <div class="data-actions"><button id="exportBackupButton" class="button primary" type="button" data-i18n="exportBackup">Exportar backup</button><button id="importBackupButton" class="button secondary" type="button" data-i18n="importBackup">Importar backup</button></div>
     <div class="data-section"><h3 data-i18n="oppTitle">Decks oponentes</h3><p class="muted" data-i18n="oppDataHint">Corrija nomes digitados errado ou junte decks repetidos.</p><button id="manageOppFromData" class="button secondary" type="button" data-i18n="manageOpp">Gerenciar decks oponentes</button></div>
+    <div class="data-section data-danger"><h3 data-i18n="dangerTitle">Zona de perigo</h3><p class="muted" data-i18n="clearHint">Apaga todos os decks, batalhas, cartas, imagens e a lista de oponentes deste navegador.</p><button id="clearDataButton" class="button danger" type="button" data-i18n="clearData">Limpar todos os dados</button></div>
     <input id="importBackupInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
     <p id="dataStatus" class="ok-text" role="status"></p>
     <p id="dataError" class="error-text" role="alert"></p>
