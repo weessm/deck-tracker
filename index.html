@@ -15,6 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9282081243194762"
+     crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="topbar">
@@ -43,6 +45,7 @@
       <form id="startForm" class="start-card">
         <label for="deckName" data-i18n="deckName">Nome do Deck</label>
         <input id="deckName" name="deckName" maxlength="80" required autocomplete="off" placeholder="Ex.: Blue-Eyes / Charizard ex">
+        <div id="startHint" class="start-hint hidden"></div>
         <button class="button primary full" type="submit" data-i18n="startTest">Iniciar Teste de Deck <span aria-hidden="true">→</span></button>
         <p class="privacy-note" data-i18n="localNote">Seus dados ficam salvos somente neste navegador.</p>
       </form>
@@ -50,48 +53,58 @@
 
     <section id="activeView" class="hidden">
       <div class="active-header">
-        <div class="deck-heading"><span class="eyebrow" data-i18n="activeTest">TESTE EM ANDAMENTO</span><div class="title-row"><h1 id="activeDeckName"></h1><button id="renameActiveButton" class="icon-button rename-button" type="button" data-i18n-label="renameDeck"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><p id="sessionMeta" class="muted"></p></div>
+        <div class="deck-heading"><span class="eyebrow" data-i18n="activeTest">TESTE EM ANDAMENTO</span><div class="title-row"><h1 id="activeDeckName"></h1><span id="activeVersion" class="version-tag version-lg hidden"></span><button id="renameActiveButton" class="icon-button rename-button" type="button" data-i18n-label="renameDeck"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><p id="sessionMeta" class="muted"></p></div>
         <button id="finishButton" class="button danger" type="button" data-i18n="finishTest">Finalizar Teste do Deck</button>
       </div>
       <div class="action-row">
         <button id="addBattleButton" class="button primary add-button" type="button"><span aria-hidden="true">＋</span> <span data-i18n="addBattle">Adicionar Batalha</span></button>
         <span class="muted shortcut-hint" data-i18n="quickHint">Registre um resultado em poucos segundos.</span>
       </div>
+      <div id="activeCards"></div>
+      <div id="activeVersions"></div>
       <div id="activeStats"></div>
     </section>
 
     <section id="summaryView" class="hidden">
       <div class="summary-heading">
-        <div><span class="eyebrow" data-i18n="deckSummary">RESUMO DO DECK</span><div class="title-row"><h1 id="summaryDeckName"></h1><button id="renameSummaryButton" class="icon-button rename-button" type="button" data-i18n-label="renameDeck"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><p id="summaryMeta" class="muted"></p></div>
+        <div class="summary-main">
+          <div class="deck-photo-wrap">
+            <button id="deckPhoto" class="deck-photo" type="button" aria-label="Adicionar imagem">
+              <img id="summaryImage" class="hidden" alt="">
+              <span id="photoPlaceholder" class="photo-placeholder" aria-hidden="true"></span>
+              <span class="photo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+              <span class="photo-overlay" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span id="photoLabel"></span></span>
+            </button>
+            <button id="removeImageButton" class="photo-remove hidden" type="button" data-i18n-label="removeImage">×</button>
+            <input id="deckImageInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/gif" tabindex="-1" aria-hidden="true">
+          </div>
+          <div class="summary-info"><span class="eyebrow" data-i18n="deckSummary">RESUMO DO DECK</span><div class="title-row"><h1 id="summaryDeckName"></h1><span id="summaryVersion" class="version-tag version-lg hidden"></span><button id="renameSummaryButton" class="icon-button rename-button" type="button" data-i18n-label="renameDeck"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><p id="summaryMeta" class="muted"></p><p id="imageError" class="error-text" role="alert"></p></div></div>
         <div class="summary-actions">
           <button id="exportStatsButton" class="button secondary" type="button" data-i18n="exportStats">Exportar estatísticas</button>
           <button id="reopenButton" class="button secondary" type="button" data-i18n="reopenTest">Reabrir teste</button>
+          <button id="newVersionButton" class="button secondary" type="button" data-i18n="newVersion">Nova versão</button>
           <button id="newDeckButton" class="button primary" type="button" data-i18n="newDeck">Testar Novo Deck</button>
         </div>
       </div>
       <section id="performanceSummary" class="card summary-text"><h2 data-i18n="sumTitle">Resumo do desempenho</h2><div id="summaryText"></div></section>
-      <section class="card image-card">
-        <div class="image-card-copy"><h2 data-i18n="deckImage">Imagem do Deck (opcional)</h2><p class="muted" data-i18n="imageHelp">Adicione uma imagem para identificar este deck no histórico.</p>
-          <div class="inline-actions">
-            <label for="deckImageInput" id="imageActionLabel" class="button secondary" data-i18n="addImage">Adicionar imagem</label>
-            <button id="removeImageButton" class="button text-button hidden" type="button" data-i18n="removeImage">Remover imagem</button>
-          </div>
-          <input id="deckImageInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-          <p id="imageError" class="error-text" role="alert"></p>
-        </div>
-        <img id="summaryImage" class="summary-image hidden" alt="">
-      </section>
+      <div id="summaryVersions"></div>
+      <div id="summaryCards"></div>
       <div id="summaryStats"></div>
-    </section>
-
-    <section id="tierSection" class="tier-section hidden">
-      <div class="section-heading"><div><span class="eyebrow" data-i18n="ranking">RANKING</span><h2 data-i18n="tierList">Tier List</h2></div><span id="tierCount" class="count-pill">0</span></div>
-      <p class="muted tier-note" data-i18n="tierNote">Decks com 10+ partidas, ordenados pela taxa de vitórias. Testes com o mesmo nome são somados.</p>
-      <div id="tierList" class="tier-list"></div>
     </section>
 
     <section class="history-section">
       <div class="section-heading"><div><span class="eyebrow" data-i18n="archive">ARQUIVO</span><h2 data-i18n="history">Histórico</h2></div><span id="historyCount" class="count-pill">0</span></div>
+      <div id="historyTools" class="history-tools hidden">
+        <input id="historySearch" type="search" maxlength="80" autocomplete="off" placeholder="Buscar por nome ou versão" data-i18n-placeholder="searchDecks" data-i18n-label="searchLabel">
+        <select id="historySort" class="header-select" data-i18n-label="sortLabel">
+          <option value="recent" data-i18n="sortRecent">Mais recentes</option><option value="oldest" data-i18n="sortOldest">Mais antigos</option>
+          <option value="rate" data-i18n="sortRate">Maior taxa de vitórias</option><option value="rateAsc" data-i18n="sortRateAsc">Menor taxa de vitórias</option>
+          <option value="matches" data-i18n="sortMatches">Mais partidas</option><option value="name" data-i18n="sortName">Nome (A–Z)</option>
+        </select>
+        <select id="historyMin" class="header-select" data-i18n-label="minLabel">
+          <option value="0" data-i18n="minAll">Todas as partidas</option><option value="10" data-i18n="min10">10+ partidas</option><option value="20" data-i18n="min20">20+ partidas</option><option value="30" data-i18n="min30">30+ partidas</option>
+        </select>
+      </div>
       <div id="historyList" class="history-list"></div>
     </section>
     <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span></footer>
@@ -112,6 +125,9 @@
         <button type="button" class="turn-choice" data-turn="first" aria-pressed="false" data-i18n="turnFirst">Eu comecei</button>
         <button type="button" class="turn-choice" data-turn="second" aria-pressed="false" data-i18n="turnSecond">Oponente começou</button>
       </div></fieldset>
+      <fieldset class="result-field hand-field"><legend><span data-i18n="handLegend">Mão inicial</span> <span class="muted" data-i18n="optional">(opcional)</span></legend><div class="hand-options">
+        <button type="button" id="badHandChoice" class="hand-choice" aria-pressed="false" data-i18n="badHandLabel">Mão inicial ruim (brick)</button>
+      </div></fieldset>
       <p id="battleError" class="error-text" role="alert"></p>
       <div class="modal-actions"><button class="button secondary" type="button" data-close="battleDialog" data-i18n="cancel">Cancelar</button><button class="button primary" id="confirmBattle" type="submit" data-i18n="confirmBattle">Confirmar Batalha</button></div>
     </form>
@@ -122,6 +138,7 @@
       <div class="modal-heading"><h2 data-i18n="renameDeck">Renomear deck</h2><button class="icon-button close-dialog" type="button" data-close="renameDialog" aria-label="Fechar">×</button></div>
       <label for="renameInput" data-i18n="deckName">Nome do Deck</label>
       <input id="renameInput" maxlength="80" required autocomplete="off">
+      <p id="renameNote" class="muted hidden" data-i18n="renameNote">O nome será alterado em todas as versões deste deck.</p>
       <p id="renameError" class="error-text" role="alert"></p>
       <div class="modal-actions"><button class="button secondary" type="button" data-close="renameDialog" data-i18n="cancel">Cancelar</button><button class="button primary" type="submit" data-i18n="save">Salvar</button></div>
     </form>
@@ -141,9 +158,22 @@
     <p id="lastBackup" class="muted"></p>
     <div class="data-actions"><button id="exportBackupButton" class="button primary" type="button" data-i18n="exportBackup">Exportar backup</button><button id="importBackupButton" class="button secondary" type="button" data-i18n="importBackup">Importar backup</button></div>
     <div class="data-section"><h3 data-i18n="oppTitle">Decks oponentes</h3><p class="muted" data-i18n="oppDataHint">Corrija nomes digitados errado ou junte decks repetidos.</p><button id="manageOppFromData" class="button secondary" type="button" data-i18n="manageOpp">Gerenciar decks oponentes</button></div>
+    <div class="data-section data-danger"><h3 data-i18n="dangerTitle">Zona de perigo</h3><p class="muted" data-i18n="clearHint">Apaga todos os decks, batalhas, cartas, imagens e a lista de oponentes deste navegador.</p><button id="clearDataButton" class="button danger" type="button" data-i18n="clearData">Limpar todos os dados</button></div>
     <input id="importBackupInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
     <p id="dataStatus" class="ok-text" role="status"></p>
     <p id="dataError" class="error-text" role="alert"></p>
+  </dialog>
+
+  <dialog id="cardsDialog" class="modal">
+    <form id="cardsForm" method="dialog">
+      <div class="modal-heading"><div><span class="eyebrow" data-i18n="cardsEyebrow">LISTA DE CARTAS</span><h2 data-i18n="cardsDialogTitle">Cartas usadas neste teste</h2></div><button class="icon-button close-dialog" type="button" data-close="cardsDialog" aria-label="Fechar">×</button></div>
+      <p id="cardsHelpText" class="muted" data-i18n="cardsHelp">Uma carta por linha, com a quantidade antes do nome. Exemplo: 4 Lucario ex. Você pode colar uma lista pronta.</p>
+      <label class="sr-only" for="cardsInput" data-i18n="cardsDialogTitle">Cartas usadas neste teste</label>
+      <textarea id="cardsInput" rows="12" spellcheck="false" autocomplete="off" aria-describedby="cardsHelpText" placeholder="4 Lucario ex&#10;3 Riolu&#10;2 Boss's Orders"></textarea>
+      <p id="cardsPreview" class="muted"></p>
+      <p id="cardsError" class="error-text" role="alert"></p>
+      <div class="modal-actions"><button id="cardsCancel" class="button secondary" type="button" data-close="cardsDialog" data-i18n="cancel">Cancelar</button><button class="button primary" type="submit" data-i18n="cardsSave">Salvar lista</button></div>
+    </form>
   </dialog>
 
   <dialog id="opponentsDialog" class="modal">
