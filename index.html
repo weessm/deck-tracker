@@ -15,8 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9282081243194762"
-     crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9282081243194762" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="topbar">
@@ -86,7 +85,7 @@
           <button id="newDeckButton" class="button primary" type="button" data-i18n="newDeck">Testar Novo Deck</button>
         </div>
       </div>
-      <section id="performanceSummary" class="card summary-text"><h2 data-i18n="sumTitle">Resumo do desempenho</h2><div id="summaryText"></div></section>
+      <div id="performanceSummary"></div>
       <div id="summaryVersions"></div>
       <div id="summaryCards"></div>
       <div id="summaryStats"></div>
@@ -121,12 +120,13 @@
         <button type="button" class="result-choice draw" data-result="draw" aria-pressed="false" data-i18n="draw">Empate</button>
         <button type="button" class="result-choice loss" data-result="loss" aria-pressed="false" data-i18n="defeat">Derrota</button>
       </div></fieldset>
-      <fieldset class="result-field turn-field"><legend><span data-i18n="whoStarted">Quem começou?</span> <span class="muted" data-i18n="optional">(opcional)</span></legend><div class="turn-options">
+      <fieldset class="result-field turn-field"><legend><span data-i18n="whoStarted">Quem começou?</span> <span class="muted" data-i18n="optional">(opcional)</span> <button class="help-tip" type="button" data-i18n-aria="turnTitle" aria-describedby="tipTurnModal">?<span class="tooltip" role="tooltip" id="tipTurnModal" data-i18n="turnTip"></span></button></legend><div class="turn-options">
         <button type="button" class="turn-choice" data-turn="first" aria-pressed="false" data-i18n="turnFirst">Eu comecei</button>
         <button type="button" class="turn-choice" data-turn="second" aria-pressed="false" data-i18n="turnSecond">Oponente começou</button>
       </div></fieldset>
-      <fieldset class="result-field hand-field"><legend><span data-i18n="handLegend">Mão inicial</span> <span class="muted" data-i18n="optional">(opcional)</span></legend><div class="hand-options">
-        <button type="button" id="badHandChoice" class="hand-choice" aria-pressed="false" data-i18n="badHandLabel">Mão inicial ruim (brick)</button>
+      <fieldset class="result-field hand-field"><legend><span data-i18n="handLegend">Mão inicial</span> <span class="muted" data-i18n="optional">(opcional)</span> <button class="help-tip" type="button" data-i18n-aria="handTitle" aria-describedby="tipHandModal">?<span class="tooltip" role="tooltip" id="tipHandModal" data-i18n="handTip"></span></button></legend><div class="hand-options">
+        <button type="button" class="hand-choice" data-hand="ok" aria-pressed="false" data-i18n="handNormal">Mão normal</button>
+        <button type="button" class="hand-choice" data-hand="bad" aria-pressed="false" data-i18n="handBad">Mão ruim (brick)</button>
       </div></fieldset>
       <p id="battleError" class="error-text" role="alert"></p>
       <div class="modal-actions"><button class="button secondary" type="button" data-close="battleDialog" data-i18n="cancel">Cancelar</button><button class="button primary" id="confirmBattle" type="submit" data-i18n="confirmBattle">Confirmar Batalha</button></div>
@@ -162,6 +162,19 @@
     <input id="importBackupInput" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
     <p id="dataStatus" class="ok-text" role="status"></p>
     <p id="dataError" class="error-text" role="alert"></p>
+  </dialog>
+
+  <dialog id="exportDialog" class="modal">
+    <div class="modal-heading"><div><span class="eyebrow" data-i18n="exportEyebrow">COMPARTILHAR</span><h2 data-i18n="exportTitle">Exportar estatísticas</h2></div><button class="icon-button close-dialog" type="button" data-close="exportDialog" aria-label="Fechar">×</button></div>
+    <p class="muted" data-i18n="exportHelp">Escolha o formato da imagem. Ela usa o tema atual (claro ou escuro).</p>
+    <div class="format-options" role="group" data-i18n-aria="exportTitle">
+      <button type="button" class="format-choice" data-format="portrait" aria-pressed="true"><strong data-i18n="fmtPortrait">Retrato 4:5</strong><span data-i18n="fmtPortraitSub">1080×1350 · feed</span></button>
+      <button type="button" class="format-choice" data-format="square" aria-pressed="false"><strong data-i18n="fmtSquare">Quadrado</strong><span data-i18n="fmtSquareSub">1080×1080 · feed</span></button>
+      <button type="button" class="format-choice" data-format="story" aria-pressed="false"><strong data-i18n="fmtStory">Vertical 9:16</strong><span data-i18n="fmtStorySub">1080×1920 · stories</span></button>
+      <button type="button" class="format-choice" data-format="full" aria-pressed="false"><strong data-i18n="fmtFull">Completo</strong><span data-i18n="fmtFullSub">tudo, altura variável</span></button>
+    </div>
+    <div class="export-preview"><img id="exportPreview" alt="" class="hidden"><span id="exportPreparing" class="muted" data-i18n="exportPreparing">Preparando imagem…</span></div>
+    <div class="modal-actions"><button class="button secondary" type="button" data-close="exportDialog" data-i18n="cancel">Cancelar</button><button id="exportDownload" class="button primary" type="button" disabled data-i18n="exportDownload">Baixar PNG</button></div>
   </dialog>
 
   <dialog id="cardsDialog" class="modal">
