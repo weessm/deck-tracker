@@ -33,6 +33,7 @@
     $("themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";applyTheme();renderAll();saveState();});
     $("language").addEventListener("change",e=>{state.language=e.target.value;applyLanguage();renderAll();saveState();});
     $("startForm").addEventListener("submit",startDeck);
+    $("homeLogo").addEventListener("click",leaveToHome);
     $("deckName").addEventListener("input",renderStartHint);
     $("finishButton").addEventListener("click",confirmFinish);
     $("newDeckButton").addEventListener("click",()=>{currentSummaryId=null;renderAll();window.scrollTo({top:0,behavior:"smooth"});});
@@ -482,11 +483,33 @@
     const all=[...map.values()].map(m=>({...m,rate:m.win/m.total*100,score:(m.win+1)/(m.total+2)*100,lossScore:(m.loss+1)/(m.total+2)*100}));
     return {best:[...all].sort((a,b)=>b.rate-a.rate||b.total-a.total),reliable:all.filter(m=>m.total>=3).sort((a,b)=>b.score-a.score||b.total-a.total),worst:all.filter(m=>m.total>=3).sort((a,b)=>b.lossScore-a.lossScore||b.total-a.total)};
   }
+  function leaveToHome(event){
+    event.preventDefault();
+    if(state.active){
+      const name=state.active.name||t("deckName");
+      const message=state.language==="en-US"
+        ? `The test for “${name}” will be finished and saved. You can reopen it from history. Return to the home page?`
+        : `O teste de “${name}” será finalizado e salvo. Você poderá reabri-lo pelo histórico. Deseja voltar à página inicial?`;
+      if(!window.confirm(message))return;
+      state.active.finishedAt=Date.now();
+      state.finished.unshift(state.active);
+      state.active=null;
+      currentSummaryId=null;
+      saveState();
+    }else{
+      currentSummaryId=null;
+    }
+    renderAll();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
   function renderAll(){
     if(state.active)currentSummaryId=null;
-    $("welcomeView").classList.toggle("hidden",!!state.active||!!currentSummaryId);
+    const inToolView=!!state.active||!!currentSummaryId;
+    $("welcomeView").classList.toggle("hidden",inToolView);
     $("activeView").classList.toggle("hidden",!state.active);
     $("summaryView").classList.toggle("hidden",!currentSummaryId);
+    $("editorialHome").classList.toggle("hidden",inToolView);
+    $("historySection").classList.toggle("hidden",inToolView);
     if(state.active){$("activeDeckName").textContent=state.active.name;$("sessionMeta").textContent=`${t("started")} ${dateText(state.active.startedAt)}`;renderStats($("activeStats"),state.active.battles,true,"active");setVersionTag("activeVersion",state.active);renderCardsCard("activeCards",state.active,"active",true);renderVersionsCard("activeVersions",state.active);}
     if(currentSummaryId){const d=state.finished.find(x=>x.id===currentSummaryId);if(d){$("summaryDeckName").textContent=d.name;$("summaryMeta").textContent=`${t("finished")} ${dateText(d.finishedAt)}`;renderImage(d);renderSummary(d);$("reopenButton").setAttribute("aria-disabled",String(!!state.active));renderStats($("summaryStats"),d.battles,false,d.id);$("newVersionButton").setAttribute("aria-disabled",String(!!state.active));setVersionTag("summaryVersion",d);renderCardsCard("summaryCards",d,d.id,false);renderVersionsCard("summaryVersions",d);}else currentSummaryId=null;}
     renderHistory();updateStorageUI();renderStartHint();
