@@ -328,3 +328,5 @@
         grid-template-columns: 1fr
     }
 }
+/* Editorial pages use the exact same shell and header rhythm as the app homepage. */
+.editorial-shell{padding-top:0}.editorial-shell>.editorial-page{padding-left:0;padding-right:0}.editorial-shell>footer{width:100%}.icon-button{display:inline-grid;place-items:center;text-decoration:none}.data-button{padding:0}.site-nav{flex-shrink:0}.header-actions{flex-shrink:0}@media(max-width:760px){.editorial-shell>.editorial-page{padding-left:0;padding-right:0}}

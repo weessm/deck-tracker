@@ -13,18 +13,28 @@
     <link rel="stylesheet" href="editorial.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9282081243194762"
         crossorigin="anonymous"></script>
+  <script src="site.js" defer></script>
 </head>
 
 <body>
-    <header class="page-header">
-        <div class="page-header-inner"><a class="brand" href="index.html" aria-label="DeckTracker"><img
-                    class="brand-logo brand-logo-dark" src="assets/logotipo.svg" alt="DeckTracker"><img
-                    class="brand-logo brand-logo-light" src="assets/logotipo-light.svg" alt="" aria-hidden="true"></a>
-            <nav aria-label="Navegação"><a href="index.html">Ferramenta</a><a href="guides.html">Guias</a><a
-                    href="about.html">Sobre</a><a href="privacy.html">Privacidade</a></nav>
-        </div>
-    </header>
-    <main class="editorial-page"><span class="page-kicker">BIBLIOTECA DE ESTRATÉGIA</span>
+    <header class="topbar">
+  <a class="brand" href="index.html" aria-label="DeckTracker">
+    <img class="brand-logo brand-logo-dark" src="assets/logotipo.svg" width="231" height="60" alt="DeckTracker">
+    <img class="brand-logo brand-logo-light" src="assets/logotipo-light.svg" width="231" height="60" alt="" aria-hidden="true">
+  </a>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a href="guides.html">Guias</a>
+    <a href="about.html">Sobre</a>
+    <a href="privacy.html">Privacidade</a>
+  </nav>
+  <div class="header-actions">
+    <button id="dataButton" class="icon-button data-button" type="button" aria-label="Abrir a ferramenta e os dados" title="Abrir a ferramenta e os dados"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></button>
+    <label class="sr-only" for="language">Idioma</label>
+    <select id="language" class="header-select" aria-label="Idioma"><option value="pt-BR">PT</option><option value="en-US">EN</option></select>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="Alternar tema" title="Alternar tema">☾</button>
+  </div>
+</header>
+    <main class="shell editorial-shell"><div class="editorial-page"><span class="page-kicker">BIBLIOTECA DE ESTRATÉGIA</span>
         <h1>Guias para analisar seus decks</h1>
         <p class="lead">Conteúdo prático para registrar partidas, comparar versões e interpretar resultados sem depender
             apenas da memória.</p>
@@ -51,12 +61,8 @@
                 <h2>Backup e privacidade no DeckTracker</h2>
                 <p>Saiba como os dados locais funcionam, por que fazer backup e o que acontece ao trocar de navegador.
                 </p>
-            </a></div>
-    </main>
-    <footer class="site-footer"><strong>DeckTracker</strong>
-        <p>Dados armazenados localmente · Sem conta, sem backend</p><a href="about.html">Sobre</a><a
-            href="privacy.html">Privacidade</a><a href="terms.html">Termos</a><a href="contact.html">Contato</a>
-    </footer>
+            </a><a class="article-card" href="performance-ratings.html"><span class="tag">GUIA</span><h2>O que significa a avaliação do desempenho?</h2><p>Entenda as cinco faixas do resumo: excelente, boa, equilibrada, abaixo do esperado e fraca.</p></a><a class="article-card" href="editing-recorded-battles.html"><span class="tag">GUIA</span><h2>Como corrigir uma batalha registrada</h2><p>Aprenda a editar o oponente, o resultado e as informações de contexto de uma partida.</p></a></div>
+    </div><footer><span>DeckTracker</span><span>Dados armazenados localmente · Sem conta, sem backend</span><span class="footer-links"><a href="about.html">Sobre</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos</a><a href="contact.html">Contato</a></span></footer></main>
 </body>
 
 </html>
