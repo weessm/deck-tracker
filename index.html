@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e1e24">
-  <title>DeckTracker</title>
+  <meta name="description" content="DeckTracker é uma ferramenta gratuita para registrar partidas, comparar versões de decks e entender seus matchups. Seus dados ficam no navegador.">
+  <link rel="canonical" href="https://deck-tracker.pages.dev/">
+  <title>DeckTracker — registre partidas e analise seus decks</title>
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
@@ -14,15 +16,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9282081243194762" crossorigin="anonymous"></script>
+  <script src="site.js" defer></script>
 </head>
-<body>
+<body data-page="home">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="DeckTracker">
+    <a id="homeLogo" class="brand" href="#" aria-label="DeckTracker">
       <img class="brand-logo brand-logo-dark" src="assets/logotipo.svg" width="231" height="60" alt="DeckTracker">
       <img class="brand-logo brand-logo-light" src="assets/logotipo-light.svg" width="231" height="60" alt="" aria-hidden="true">
     </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="guides.html">Guias</a>
+      <a href="about.html">Sobre</a>
+      <a href="privacy.html">Privacidade</a>
+    </nav>
     <div class="header-actions">
       <label class="sr-only" for="language">Language</label>
       <button id="dataButton" class="icon-button data-button" type="button" data-i18n-label="dataTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></button>
@@ -91,7 +99,24 @@
       <div id="summaryStats"></div>
     </section>
 
-    <section class="history-section">
+    <section id="editorialHome" class="editorial-home" aria-labelledby="about-tool-title">
+      <div class="editorial-intro">
+        <span class="eyebrow">COMO USAR O DECKTRACKER</span>
+        <h2 id="about-tool-title">Uma forma simples de transformar partidas em aprendizado</h2>
+        <p>O DeckTracker ajuda você a registrar cada partida, separar versões do mesmo deck e observar padrões que se perdem quando tudo fica apenas na memória. A ferramenta não exige conta e funciona diretamente no navegador.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><h3>Registre o contexto</h3><p>Anote o deck adversário, o resultado, quem começou e se a mão inicial foi normal. Esses detalhes tornam a comparação mais útil.</p></article>
+        <article class="feature-card"><span class="feature-number">02</span><h3>Compare versões</h3><p>Guarde a lista de cartas de cada versão e veja se uma mudança alterou sua taxa de vitórias depois de uma amostra real.</p></article>
+        <article class="feature-card"><span class="feature-number">03</span><h3>Leia os padrões</h3><p>Use o resumo, a evolução do saldo e os matchups para decidir o que testar na próxima sessão.</p></article>
+      </div>
+      <div class="editorial-columns">
+        <div><h3>Perguntas frequentes</h3><details><summary>Meus dados são enviados para algum servidor?</summary><p>Não. Os registros e as imagens ficam no armazenamento local deste navegador. Use o backup para levar seus dados a outro aparelho.</p></details><details><summary>Quantas partidas devo registrar?</summary><p>Comece com pelo menos dez partidas antes de tirar conclusões sobre uma versão. Matchups específicos precisam de várias partidas para deixar a taxa menos instável.</p></details><details><summary>O DeckTracker funciona para qualquer jogo?</summary><p>Sim. Os campos são genéricos: você escolhe o nome do deck, registra o oponente e define o resultado conforme as regras do seu jogo.</p></details></div>
+        <aside class="read-more"><span class="eyebrow">APRENDA MAIS</span><h3>Guias práticos para analisar seus decks</h3><p>Leia explicações sobre amostra, matchups, versões e organização de sessões de teste.</p><a class="button secondary" href="guides.html">Ver todos os guias <span aria-hidden="true">→</span></a></aside>
+      </div>
+    </section>
+
+    <section id="historySection" class="history-section">
       <div class="section-heading"><div><span class="eyebrow" data-i18n="archive">ARQUIVO</span><h2 data-i18n="history">Histórico</h2></div><span id="historyCount" class="count-pill">0</span></div>
       <div id="historyTools" class="history-tools hidden">
         <input id="historySearch" type="search" maxlength="80" autocomplete="off" placeholder="Buscar por nome ou versão" data-i18n-placeholder="searchDecks" data-i18n-label="searchLabel">
@@ -106,7 +131,7 @@
       </div>
       <div id="historyList" class="history-list"></div>
     </section>
-    <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span></footer>
+    <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span><span class="footer-links"><a href="about.html">Sobre</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos</a><a href="contact.html">Contato</a></span></footer>
   </main>
 
   <dialog id="battleDialog" class="modal">
