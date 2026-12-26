@@ -2520,3 +2520,7 @@ footer {
         grid-template-columns: repeat(2, 1fr)
     }
 }
+/* contraste do botão principal no tema claro */
+:root[data-theme="light"] .primary {
+    color: #fff
+}

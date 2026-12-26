@@ -5,8 +5,8 @@
   const SITE_HOST = "deck-tracker.pages.dev";
   const PENCIL_ICON = "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>";
   // Logotipo embutido para a exportação em PNG (evita "canvas contaminado" ao abrir via file://). O texto muda de cor conforme o tema.
-  const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 140\" width=\"540\" height=\"140\"><defs><linearGradient id=\"mainGrad\" x1=\"0%\" y1=\"100%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#00F2FE\" /><stop offset=\"50%\" stop-color=\"#4FACFE\" /><stop offset=\"100%\" stop-color=\"#A18CD1\" /></linearGradient><linearGradient id=\"cardBg\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#1E2235\" /><stop offset=\"100%\" stop-color=\"#121420\" /></linearGradient><linearGradient id=\"chartGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#00F2FE\" /><stop offset=\"100%\" stop-color=\"#00E676\" /></linearGradient><filter id=\"dropShadow\" x=\"-15%\" y=\"-15%\" width=\"130%\" height=\"130%\"><feDropShadow dx=\"0\" dy=\"6\" stdDeviation=\"6\" flood-color=\"#000000\" flood-opacity=\"0.35\" /></filter></defs><g transform=\"translate(25, 15)\" filter=\"url(#dropShadow)\"><rect x=\"12\" y=\"18\" width=\"56\" height=\"80\" rx=\"8\" fill=\"url(#cardBg)\" stroke=\"#4FACFE\" stroke-width=\"2\" stroke-opacity=\"0.4\" transform=\"rotate(-18 40 58)\" /><rect x=\"42\" y=\"18\" width=\"56\" height=\"80\" rx=\"8\" fill=\"url(#cardBg)\" stroke=\"#A18CD1\" stroke-width=\"2\" stroke-opacity=\"0.4\" transform=\"rotate(18 70 58)\" /><rect x=\"27\" y=\"12\" width=\"56\" height=\"82\" rx=\"8\" fill=\"url(#cardBg)\" stroke=\"url(#mainGrad)\" stroke-width=\"3\" /><circle cx=\"71\" cy=\"24\" r=\"4\" fill=\"#00F2FE\" opacity=\"0.8\" /><line x1=\"36\" y1=\"24\" x2=\"58\" y2=\"24\" stroke=\"#4FACFE\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"0.6\" /><rect x=\"37\" y=\"64\" width=\"6\" height=\"18\" rx=\"2\" fill=\"#4FACFE\" opacity=\"0.3\" /><rect x=\"47\" y=\"54\" width=\"6\" height=\"28\" rx=\"2\" fill=\"#4FACFE\" opacity=\"0.5\" /><rect x=\"57\" y=\"58\" width=\"6\" height=\"24\" rx=\"2\" fill=\"#4FACFE\" opacity=\"0.4\" /><rect x=\"67\" y=\"42\" width=\"6\" height=\"40\" rx=\"2\" fill=\"#00E676\" opacity=\"0.6\" /><polyline points=\"36,62 49,49 60,54 74,34\" fill=\"none\" stroke=\"url(#chartGrad)\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"36\" cy=\"62\" r=\"2.5\" fill=\"#FFFFFF\" /><circle cx=\"49\" cy=\"49\" r=\"2.5\" fill=\"#FFFFFF\" /><circle cx=\"60\" cy=\"54\" r=\"2.5\" fill=\"#FFFFFF\" /><circle cx=\"74\" cy=\"34\" r=\"3.5\" fill=\"#00E676\" stroke=\"#121420\" stroke-width=\"1.5\" /></g><g transform=\"translate(155, 62)\"><text x=\"0\" y=\"0\" font-family=\"&#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif\" font-weight=\"800\" font-size=\"38\" letter-spacing=\"1\" fill=\"#F8FAFC\">\n      DECK<tspan fill=\"url(#mainGrad)\">TRACKER</tspan></text><rect x=\"2\" y=\"36\" width=\"45\" height=\"3\" rx=\"1.5\" fill=\"url(#chartGrad)\" /></g></svg>";
-  function logoSrc(light){const s=light?LOGO_SVG.replace("#F8FAFC","#1E2235").replace('flood-opacity="0.35"','flood-opacity="0.18"'):LOGO_SVG;return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
+  const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 140\" width=\"540\" height=\"140\" role=\"img\" aria-label=\"DeckTracker\"><g transform=\"translate(6 6)\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#7C3AED\"/><stop offset=\"1\" stop-color=\"#24105C\"/></linearGradient><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#FFE08A\"/><stop offset=\"1\" stop-color=\"#FF9F1C\"/></linearGradient></defs><rect width=\"128\" height=\"128\" rx=\"26\" fill=\"url(#b)\"/><path fill=\"url(#g)\" d=\"M38 12H64C97 12 118 33 118 64S97 116 64 116H38Z\"/><path fill=\"#FFC14D\" d=\"M24 18H31V110H24ZM11 26H17V102H11Z\"/><rect x=\"51\" y=\"35\" width=\"40\" height=\"58\" rx=\"7\" fill=\"#24105C\" transform=\"rotate(8 71 64)\"/><path fill=\"#fff\" d=\"M71 44Q74 61 87 64Q74 67 71 84Q68 67 55 64Q68 61 71 44Z\"/></g><g transform=\"translate(152 90.8) scale(0.05948 -0.05948)\"><g fill=\"#F5F3FF\"><path transform=\"translate(0 0)\" d=\"M450 700Q563 700 621.5 641.5Q680 583 680 470V230Q680 117 621.5 58.5Q563 0 450 0H60V700ZM500 470Q500 560 410 560H240V140H410Q500 140 500 230Z\"/><path transform=\"translate(720 0)\" d=\"M255 415Q215 415 215 375V320H385V375Q385 415 345 415ZM540 10Q347 -10 190 -10Q122 -10 81.0 31.0Q40 72 40 140V380Q40 455 82.5 497.5Q125 540 200 540H400Q475 540 517.5 497.5Q560 455 560 380V195H215V155Q215 140 225.0 130.0Q235 120 250 120Q349 120 540 135Z\"/><path transform=\"translate(1320 0)\" d=\"M520 10Q333 -10 190 -10Q122 -10 81.0 31.0Q40 72 40 140V370Q40 445 82.5 487.5Q125 530 200 530H520V395H255Q215 395 215 355V160Q215 145 225.0 135.0Q235 125 250 125Q340 125 520 140Z\"/><path transform=\"translate(1870 0)\" d=\"M225 210V0H50V700H225V345H305L415 530H600L450 275L600 0H415L300 210Z\"/></g><g fill=\"#FFB627\"><path transform=\"translate(2470 0)\" d=\"M400 0H220V560H10V700H610V560H400Z\"/><path transform=\"translate(3090 0)\" d=\"M355 385Q292 385 225 355V0H50V530H205L215 465Q301 540 395 540H440V385Z\"/><path transform=\"translate(3550 0)\" d=\"M260 130Q313 130 380 150V210H235Q220 210 210.0 200.0Q200 190 200 175V165Q200 150 210.0 140.0Q220 130 235 130ZM75 520Q258 540 405 540Q473 540 514.0 499.0Q555 458 555 390V0H400L390 50Q343 19 293.5 4.5Q244 -10 210 -10H175Q107 -10 66.0 31.0Q25 72 25 140V185Q25 253 66.0 294.0Q107 335 175 335H380V375Q380 390 370.0 400.0Q360 410 345 410Q280 410 201.5 404.0Q123 398 75 395Z\"/><path transform=\"translate(4145 0)\" d=\"M520 10Q333 -10 190 -10Q122 -10 81.0 31.0Q40 72 40 140V370Q40 445 82.5 487.5Q125 530 200 530H520V395H255Q215 395 215 355V160Q215 145 225.0 135.0Q235 125 250 125Q340 125 520 140Z\"/><path transform=\"translate(4695 0)\" d=\"M225 210V0H50V700H225V345H305L415 530H600L450 275L600 0H415L300 210Z\"/><path transform=\"translate(5295 0)\" d=\"M255 415Q215 415 215 375V320H385V375Q385 415 345 415ZM540 10Q347 -10 190 -10Q122 -10 81.0 31.0Q40 72 40 140V380Q40 455 82.5 497.5Q125 540 200 540H400Q475 540 517.5 497.5Q560 455 560 380V195H215V155Q215 140 225.0 130.0Q235 120 250 120Q349 120 540 135Z\"/><path transform=\"translate(5895 0)\" d=\"M355 385Q292 385 225 355V0H50V530H205L215 465Q301 540 395 540H440V385Z\"/></g></g></svg>";
+  function logoSrc(light){const s=light?LOGO_SVG.replace("#F5F3FF","#24105C").replace('fill="#FFB627"','fill="#B45309"'):LOGO_SVG;return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
   const $ = (id) => document.getElementById(id);
   const translations = {
     "pt-BR": {
@@ -19,7 +19,7 @@
   const freshState = () => ({active:null,finished:[],opponents:[],language:null,theme:null,lastBackupAt:null});
   const STORAGE_LIMIT = 5000000; // estimativa (~5 MB); o limite real varia por navegador
   const BACKUP_VERSION = 2;
-  let state = loadState(), selectedResult = null, currentSummaryId = null, charts = {}, toastTimer, storageFailed = false, dismissedStorageLevel = 0, pendingImport = null, editingBattle = null, selectedTurn = null, pendingBattleDelete = null, pendingMerge = null, editingOpponent = null, lastOppUndo = null, battlesOpen = {}, selectedHand = null, cardsOpen = {}, editingCards = null, versionCmp = {}, summaryOpen = {}, editingNote = null, noteDraft = "", modalCombo = null, versionsOpen = {}, historyView = {query:"",sort:"recent",min:0}, pendingNavigation = null;
+  let state = loadState(), selectedResult = null, currentSummaryId = null, charts = {}, toastTimer, storageFailed = false, dismissedStorageLevel = 0, pendingImport = null, editingBattle = null, selectedTurn = null, pendingBattleDelete = null, pendingMerge = null, editingOpponent = null, lastOppUndo = null, battlesOpen = {}, selectedHand = null, cardsOpen = {}, editingCards = null, versionCmp = {}, summaryOpen = {}, editingNote = null, noteDraft = "", modalCombo = null, versionsOpen = {}, historyView = {query:"",sort:"recent",min:0};
   function loadState(){try{return {...freshState(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")};}catch(e){return freshState();}}
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageFailed=false;updateStorageUI();return true;}catch(e){storageFailed=true;updateStorageUI();showToast(t("saveFailed"),{duration:7000});return false;}}
   function t(key){return translations[state.language||"pt-BR"][key]||key;}
@@ -33,7 +33,7 @@
     $("themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";applyTheme();renderAll();saveState();});
     $("language").addEventListener("change",e=>{state.language=e.target.value;applyLanguage();renderAll();saveState();});
     $("startForm").addEventListener("submit",startDeck);
-    document.querySelectorAll("a[href]").forEach(link=>link.addEventListener("click",guardNavigation));
+    $("homeLogo").addEventListener("click",e=>{e.preventDefault();currentSummaryId=null;renderAll();window.scrollTo({top:0,behavior:"smooth"});});
     $("deckName").addEventListener("input",renderStartHint);
     $("finishButton").addEventListener("click",confirmFinish);
     $("newDeckButton").addEventListener("click",()=>{currentSummaryId=null;renderAll();window.scrollTo({top:0,behavior:"smooth"});});
@@ -69,7 +69,7 @@
     $("opponentsDialog").addEventListener("close",()=>{editingOpponent=null;lastOppUndo=null;});
     $("cardsForm").addEventListener("submit",submitCards);$("cardsInput").addEventListener("input",updateCardsPreview);$("cardsDialog").addEventListener("close",()=>{editingCards=null;});
     document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
-    $("confirmAccept").addEventListener("click",e=>{e.preventDefault();const action=$("confirmDialog").dataset.action;$("confirmDialog").close();if(action==="undo")undoBattle();if(action==="finish")finishDeck();if(action==="delete")deleteDeck($("confirmDialog").dataset.id);if(action==="deleteBattle")deleteBattle();if(action==="discardActive")discardActive();if(action==="clearAll")clearAllData();if(action==="mergeOpponent"&&pendingMerge)applyOpponentRename(pendingMerge.from,pendingMerge.to,true);if(action==="navigate"){const destination=pendingNavigation||"index.html";pendingNavigation=null;finishActiveAndNavigate(destination);}});
+    $("confirmAccept").addEventListener("click",e=>{e.preventDefault();const action=$("confirmDialog").dataset.action;$("confirmDialog").close();if(action==="undo")undoBattle();if(action==="finish")finishDeck();if(action==="delete")deleteDeck($("confirmDialog").dataset.id);if(action==="deleteBattle")deleteBattle();if(action==="discardActive")discardActive();if(action==="clearAll")clearAllData();if(action==="mergeOpponent"&&pendingMerge)applyOpponentRename(pendingMerge.from,pendingMerge.to,true);});
     $("deckPhoto").addEventListener("click",()=>$("deckImageInput").click());
     $("deckImageInput").addEventListener("change",handleImage);
     $("removeImageButton").addEventListener("click",removeImage);
@@ -483,25 +483,6 @@
     const all=[...map.values()].map(m=>({...m,rate:m.win/m.total*100,score:(m.win+1)/(m.total+2)*100,lossScore:(m.loss+1)/(m.total+2)*100}));
     return {best:[...all].sort((a,b)=>b.rate-a.rate||b.total-a.total),reliable:all.filter(m=>m.total>=3).sort((a,b)=>b.score-a.score||b.total-a.total),worst:all.filter(m=>m.total>=3).sort((a,b)=>b.lossScore-a.lossScore||b.total-a.total)};
   }
-  function guardNavigation(event){
-    const link=event.currentTarget,href=link.getAttribute("href");
-    if(!href)return;
-    if(href==="#"){
-      event.preventDefault();
-      if(state.active){pendingNavigation="index.html";confirmAction(t("finishTitle"),t("leaveAsk"),t("leaveYes"),"navigate");}
-      else{currentSummaryId=null;renderAll();window.scrollTo({top:0,behavior:"smooth"});}
-      return;
-    }
-    if(!state.active)return;
-    event.preventDefault();
-    pendingNavigation=href;
-    confirmAction(t("finishTitle"),t("leaveAsk"),t("leaveYes"),"navigate");
-  }
-  function finishActiveAndNavigate(destination){
-    const d=state.active;if(!d)return;
-    d.finishedAt=Date.now();state.finished.unshift(d);state.active=null;currentSummaryId=null;saveState();
-    window.location.href=destination||"index.html";
-  }
   function renderAll(){
     if(state.active)currentSummaryId=null;
     const inToolView=!!state.active||!!currentSummaryId;
@@ -726,7 +707,7 @@
     {const ch=cfg.ctaH,k=cfg.story?1.25:1;let cy=y;if(draw&&H)cy=Math.max(y,H-cfg.bottom-ch);
       if(draw){ctx.fillStyle=hexA(theme.accent,.16);fillRound(ctx,pad,cy,inner,ch,22);ctx.strokeStyle=hexA(theme.accent,.65);ctx.lineWidth=2;roundPath(ctx,pad,cy,inner,ch,22);ctx.stroke();
         const bs=Math.round(22*k),bh=Math.round(58*k);ctx.font=exportFont(800,bs);const label=SITE_HOST+"  →",bw=ctx.measureText(label).width+48,bx=pad+inner-28-bw,by=cy+(ch-bh)/2;
-        ctx.fillStyle=theme.accent;fillRound(ctx,bx,by,bw,bh,bh/2);textAt(ctx,label,bx+24,by+(bh-bs*1.2)/2,bs,800,"#132522");
+        ctx.fillStyle=theme.accent;fillRound(ctx,bx,by,bw,bh,bh/2);textAt(ctx,label,bx+24,by+(bh-bs*1.2)/2,bs,800,document.documentElement.dataset.theme==="light"?"#fff":"#132522");
         const tw=bx-(pad+28)-24,ts=Math.round(28*k),cs=Math.round(15*k);ctx.font=exportFont(800,ts);const tl=wrapLines(ctx,t("shareCtaTitle"),tw).slice(0,2);ctx.font=exportFont(500,cs);const cl=wrapLines(ctx,t("shareCtaCopy"),tw).slice(0,3);
         const th=tl.length*Math.round(ts*1.2)+8+cl.length*Math.round(cs*1.45),ty=cy+(ch-th)/2;
         tl.forEach((ln,i)=>textAt(ctx,ln,pad+28,ty+i*Math.round(ts*1.2),ts,800,theme.text));cl.forEach((ln,i)=>textAt(ctx,ln,pad+28,ty+tl.length*Math.round(ts*1.2)+8+i*Math.round(cs*1.45),cs,500,theme.muted));}

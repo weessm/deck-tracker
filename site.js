@@ -79,6 +79,9 @@
       if (links[3]) links[3].textContent = language === "en-US" ? "Contact" : "Contato";
     }
   };
+  const meta = document.querySelector('meta[name="description"]');
+  const homeBox = pageKey === "home" ? document.querySelector(".editorial-home") : null;
+  const original = { html: homeBox && homeBox.innerHTML, title: document.title, description: meta && meta.content };
   const applyLanguage = (language) => {
     setChrome(language);
     const dictionary = en[pageKey];
@@ -96,13 +99,18 @@
       }
       document.documentElement.lang = "en-US";
     } else {
+      if (homeBox) {
+        homeBox.innerHTML = original.html;
+        document.title = original.title;
+        if (meta) meta.content = original.description;
+      }
       document.documentElement.lang = "pt-BR";
     }
   };
 
   syncTheme(getTheme());
   const themeButton = document.getElementById("themeToggle");
-  if (themeButton) themeButton.addEventListener("click", () => {
+  if (themeButton && pageKey !== "home") themeButton.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     syncTheme(next); syncThemeStorage(next);
   });
@@ -110,12 +118,25 @@
   if (language) {
     language.value = getLanguage();
     language.addEventListener("change", () => {
-      saveLanguage(language.value);
+      if (pageKey !== "home") saveLanguage(language.value);
       applyLanguage(language.value);
       if (pageKey !== "home") window.location.reload();
     });
   }
   applyLanguage(getLanguage());
+  const active = pageKey !== "home" && getState().active;
+  if (active) {
+    const banner = document.createElement("div");
+    const text = document.createElement("span");
+    const link = document.createElement("a");
+    banner.className = "storage-banner";
+    text.textContent = `${isEnglish() ? "Test in progress" : "Teste em andamento"}: ${active.name}`;
+    link.className = "button secondary";
+    link.href = "index.html";
+    link.textContent = isEnglish() ? "Continue" : "Continuar";
+    banner.append(text, link);
+    document.querySelector(".topbar")?.after(banner);
+  }
   const dataButton = document.getElementById("dataButton");
   if (dataButton && pageKey !== "home") dataButton.addEventListener("click", () => { window.location.href = "index.html"; });
 })();

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /script.js
 Sitemap: https://deck-tracker.pages.dev/sitemap.xml
