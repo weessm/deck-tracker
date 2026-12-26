@@ -1,0 +1,18 @@
+.modal {
+  width: min(460px, calc(100% - 28px)); padding: var(--space-5); border: 1px solid var(--border);
+  border-radius: var(--radius-card); background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.modal::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
+.modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.modal-heading h2 { margin: 0; font-size: var(--text-lg); }
+.close-dialog { border: 0; background: transparent; }
+.modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.confirm-icon { display: inline-flex; color: var(--accent); }
+#confirmDialog .modal-heading { justify-content: flex-start; align-items: center; }
+#confirmDialog .close-dialog { margin-left: auto; }
+#confirmDialog[data-type="warning"] .confirm-icon { color: var(--draw); }
+#confirmDialog[data-type="danger"] .confirm-icon { color: var(--danger); }
+.eyebrow, .page-kicker { display: none !important; }
+@media (max-width: 760px) {
+  .modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+}

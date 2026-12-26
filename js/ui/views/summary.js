@@ -233,7 +233,7 @@ function noteBlock(deck) {
     return `<div class="player-note">${`<div class="note-head">${label}</div>`}<textarea id="noteInput" maxlength="600" rows="4" placeholder="${escapeHTML(t("smNotePlaceholder"))}" aria-label="${escapeHTML(t("smNote"))}">${escapeHTML(noteDraft)}</textarea><div class="note-actions"><span class="muted" id="noteCount"></span><button class="button secondary" type="button" data-note-cancel>${t("cancel")}</button><button class="button primary" type="button" data-note-save>${t("save")}</button></div></div>`;
   if (deck.note)
     return `<div class="player-note"><div class="note-head">${label}<button class="history-action" type="button" data-note-edit aria-label="${escapeHTML(t("smNoteEdit"))}" title="${escapeHTML(t("smNoteEdit"))}">${PENCIL_ICON}</button></div><p class="note-text">${escapeHTML(deck.note)}</p></div>`;
-  return `<button class="note-add" type="button" data-note-edit>＋ ${t("smNoteAdd")}</button>`;
+  return `<button class="note-add" type="button" data-note-edit>${ICONS.plus} ${t("smNoteAdd")}</button>`;
 }
 
 function renderSummary(deck) {

@@ -11,7 +11,7 @@ function renderOpponentManager() {
   const list = $("opponentsList"),
     rows = opponentCounts();
   $("oppStatus").innerHTML = lastOppUndo
-    ? `<span>${escapeHTML(lastOppUndo.msg)}</span><button class="button text-button" type="button" data-opp-undo>${t("undoAction")}</button>`
+    ? `<span>${escapeHTML(lastOppUndo.msg)}</span><button class="button ghost text-button" type="button" data-opp-undo>${t("undoAction")}</button>`
     : "";
   list.innerHTML = rows.length
     ? rows

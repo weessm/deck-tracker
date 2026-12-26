@@ -1,4 +1,6 @@
 "use strict";
+// sem o Chart.js (rede ou bloqueador), o app segue sem gráficos
+if (!window.Chart) window.Chart = class { destroy() {} };
 
 function renderStats(target, battles, active, deckTarget) {
   const s = stats(battles),
@@ -9,7 +11,7 @@ function renderStats(target, battles, active, deckTarget) {
       charts[k].destroy();
       delete charts[k];
     }
-  target.innerHTML = `${active && s.total ? `<div class="undo-row"><button class="button text-button" id="undoButton">↶ ${t("undo")}</button></div>` : ""}
+  target.innerHTML = `${active && s.total ? `<div class="undo-row"><button class="button ghost text-button" id="undoButton">${ICONS.undo} ${t("undo")}</button></div>` : ""}
       <div class="stats-grid">
       ${statCard(t("total"), s.total, "")}${statCard(t("winRate"), s.winRate.toFixed(1) + "%", "win")}${statCard(t("drawRate"), s.drawRate.toFixed(1) + "%", "draw")}${statCard(t("lossRate"), s.lossRate.toFixed(1) + "%", "loss")}${statCard(t("streak"), s.maxStreak, "streak", `tip-${p}-streak`, t("streakTip"))}${statCard(t("streakLoss"), s.maxLossStreak, "streakloss", `tip-${p}-streakloss`, t("streakLossTip"))}
       </div>

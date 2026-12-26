@@ -25,7 +25,7 @@
     root.dataset.theme = theme;
     const button = document.getElementById("themeToggle");
     if (button) {
-      button.textContent = theme === "dark" ? "☼" : "☾";
+      button.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
       button.setAttribute("aria-label", "Alternar tema");
       button.setAttribute("title", "Alternar tema");
     }

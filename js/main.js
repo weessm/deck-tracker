@@ -134,12 +134,13 @@ function init() {
   $("deckPhoto").addEventListener("click", () => $("deckImageInput").click());
   $("deckImageInput").addEventListener("change", handleImage);
   $("removeImageButton").addEventListener("click", removeImage);
+  $("confirmBackup").addEventListener("click", exportBackup);
   renderAll();
 }
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  $("themeToggle").textContent = state.theme === "dark" ? "☼" : "☾";
+  $("themeToggle").innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
   $("themeToggle").setAttribute("aria-label", t("theme"));
 }
 

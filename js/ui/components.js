@@ -146,6 +146,11 @@ function confirmAction(title, message, button, action, id) {
   $("confirmTitle").textContent = title;
   $("confirmMessage").textContent = message;
   $("confirmAccept").textContent = button;
+  const type = /^(delete|discard|clear)/.test(action) ? "danger" : /^(undo|merge)/.test(action) ? "warning" : "info";
+  $("confirmDialog").dataset.type = type;
+  $("confirmIcon").innerHTML = ICONS[type];
+  $("confirmAccept").className = `button ${type === "danger" ? "danger" : "primary"}`;
+  $("confirmBackup").classList.toggle("hidden", action !== "clearAll");
   $("confirmDialog").dataset.action = action;
   if (id) $("confirmDialog").dataset.id = id;
   $("confirmDialog").showModal();
