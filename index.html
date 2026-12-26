@@ -15,10 +15,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/editorial.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="site.js" defer></script>
+  <script src="js/site/content-en.js" defer></script>
+  <script src="js/site/site.js" defer></script>
 </head>
 <body data-page="home">
   <header class="topbar">
@@ -27,9 +28,9 @@
       <img class="brand-logo brand-logo-light" src="assets/logotipo-light.svg" width="231" height="60" alt="" aria-hidden="true">
     </a>
     <nav class="site-nav" aria-label="Navegação principal">
-      <a href="guides.html">Guias</a>
-      <a href="about.html">Sobre</a>
-      <a href="privacy.html">Privacidade</a>
+      <a href="guias/guides.html">Guias</a>
+      <a href="institucional/about.html">Sobre</a>
+      <a href="institucional/privacy.html">Privacidade</a>
     </nav>
     <div class="header-actions">
       <label class="sr-only" for="language">Language</label>
@@ -112,7 +113,7 @@
       </div>
       <div class="editorial-columns">
         <div><h3>Perguntas frequentes</h3><details><summary>Meus dados são enviados para algum servidor?</summary><p>Não. Os registros e as imagens ficam no armazenamento local deste navegador. Use o backup para levar seus dados a outro aparelho.</p></details><details><summary>Quantas partidas devo registrar?</summary><p>Comece com pelo menos dez partidas antes de tirar conclusões sobre uma versão. Matchups específicos precisam de várias partidas para deixar a taxa menos instável.</p></details><details><summary>O DeckTracker funciona para qualquer jogo?</summary><p>Sim. Os campos são genéricos: você escolhe o nome do deck, registra o oponente e define o resultado conforme as regras do seu jogo.</p></details></div>
-        <aside class="read-more"><span class="eyebrow">APRENDA MAIS</span><h3>Guias práticos para analisar seus decks</h3><p>Leia explicações sobre amostra, matchups, versões e organização de sessões de teste.</p><a class="button secondary" href="guides.html">Ver todos os guias <span aria-hidden="true">→</span></a></aside>
+        <aside class="read-more"><span class="eyebrow">APRENDA MAIS</span><h3>Guias práticos para analisar seus decks</h3><p>Leia explicações sobre amostra, matchups, versões e organização de sessões de teste.</p><a class="button secondary" href="guias/guides.html">Ver todos os guias <span aria-hidden="true">→</span></a></aside>
       </div>
     </section>
 
@@ -131,7 +132,7 @@
       </div>
       <div id="historyList" class="history-list"></div>
     </section>
-    <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span><span class="footer-links"><a href="about.html">Sobre</a><a href="privacy.html">Privacidade</a><a href="terms.html">Termos</a><a href="contact.html">Contato</a></span></footer>
+    <footer><span>DeckTracker</span><span data-i18n="footerNote">Dados armazenados localmente · Sem conta, sem backend</span><span class="footer-links"><a href="institucional/about.html">Sobre</a><a href="institucional/privacy.html">Privacidade</a><a href="institucional/terms.html">Termos</a><a href="institucional/contact.html">Contato</a></span></footer>
   </main>
 
   <dialog id="battleDialog" class="modal">
@@ -230,6 +231,33 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="js/i18n/pt-BR.js"></script>
+  <script src="js/i18n/en-US.js"></script>
+  <script src="js/i18n/index.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/domain/stats.js"></script>
+  <script src="js/domain/versions.js"></script>
+  <script src="js/domain/opponents.js"></script>
+  <script src="js/domain/cards.js"></script>
+  <script src="js/domain/backup.js"></script>
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/charts.js"></script>
+  <script src="js/ui/views/active.js"></script>
+  <script src="js/ui/views/summary.js"></script>
+  <script src="js/ui/views/versions.js"></script>
+  <script src="js/ui/views/history.js"></script>
+  <script src="js/ui/dialogs/battle.js"></script>
+  <script src="js/ui/dialogs/cards.js"></script>
+  <script src="js/ui/dialogs/opponents.js"></script>
+  <script src="js/ui/dialogs/data.js"></script>
+  <script src="js/ui/dialogs/rename.js"></script>
+  <script src="js/export/logo.js"></script>
+  <script src="js/export/draw.js"></script>
+  <script src="js/export/layout.js"></script>
+  <script src="js/export/dialog.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
